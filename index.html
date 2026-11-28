@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tease＆Please FBT — VRChat nightclub · VIP & VIP Premium</title>
+<meta name="description" content="Tease＆Please FBT, a neon nightclub world in VRChat. VIP $4 per week, VIP Premium $14 per month.">
+<meta property="og:title" content="Tease＆Please FBT — VRChat nightclub">
+<meta property="og:image" content="img/stage.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sparks" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="logo" href="#top">Tease＆Please FBT</a>
+  <nav>
+    <a href="#club" data-i="nav_club">The Club</a>
+    <a href="#vip" data-i="nav_vip">VIP</a>
+    <a href="#gallery" data-i="nav_gallery">Gallery</a>
+    <a href="#team" data-i="nav_team">Team</a>
+    <a href="#faq" data-i="nav_faq">FAQ</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="slides">
+      <img src="img/stage2.jpg" alt="Main stage" class="on">
+      <img src="img/viproom.jpg" alt="VIP room">
+      <img src="img/office.jpg" alt="Boss office">
+      <img src="img/bottle.jpg" alt="Spin the bottle lounge">
+    </div>
+    <div class="hero-text">
+      <span class="badge">18+ · VRChat · PC &amp; Quest</span>
+      <h1>Tease＆Please <em>FBT</em></h1>
+      <p data-i="hero_sub">Neon nights, live dancers and a VIP world of your own.</p>
+      <div class="cta">
+        <a class="btn hot" href="#vip" data-i="hero_vip">Get VIP</a>
+        <a class="btn ghost" href="#gallery" data-i="hero_look">Look inside</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="club" class="wrap">
+    <h2 data-i="club_title">Inside the club</h2>
+    <div class="cards">
+      <article class="card reveal"><img src="img/stage.jpg" alt="" loading="lazy"><h3 data-i="c_stage">Main stage</h3><p data-i="c_stage_t">Dance poles, neon lights and music that moves with the room.</p></article>
+      <article class="card reveal"><img src="img/bar.jpg" alt="" loading="lazy"><h3 data-i="c_bar">The bar</h3><p data-i="c_bar_t">Order a drink, take a stool and meet people.</p></article>
+      <article class="card reveal"><img src="img/viproom.jpg" alt="" loading="lazy"><h3 data-i="c_room">VIP room <span class="tag">VIP</span></h3><p data-i="c_room_t">A round private lounge with its own bar and dancer.</p></article>
+      <article class="card reveal"><img src="img/private.jpg" alt="" loading="lazy"><h3 data-i="c_priv">Private room <span class="tag">VIP</span></h3><p data-i="c_priv_t">Your own pole and armchairs, far from the crowd.</p></article>
+      <article class="card reveal"><img src="img/bottle.jpg" alt="" loading="lazy"><h3 data-i="c_bottle">Spin the bottle <span class="tag">VIP</span></h3><p data-i="c_bottle_t">Truth, dares and laughs on the purple couches.</p></article>
+      <article class="card reveal"><img src="img/collars.jpg" alt="" loading="lazy"><h3 data-i="c_collars">VIP collars <span class="tag">VIP</span></h3><p data-i="c_collars_t">Pick a jewelled collar from the display and show your status.</p></article>
+    </div>
+  </section>
+
+  <section id="vip" class="wrap">
+    <h2 data-i="vip_title">Choose your crown</h2>
+    <p class="lead" data-i="vip_lead">Two ways to be part of the inner circle.</p>
+    <div class="prices">
+      <article class="price reveal">
+        <img src="img/crown-vip.png" alt="VIP crown">
+        <h3>VIP</h3>
+        <div class="amount">$4<small data-i="per_week">/ week</small></div>
+        <ul>
+          <li data-i="v1">Lasts 7 days from the day you receive it</li>
+          <li data-i="v2">VIP crown above your head</li>
+          <li data-i="v3">VIP room, private room and spin the bottle</li>
+          <li data-i="v4">Stage, backstage, bar and DJ booth access</li>
+          <li data-i="v5">VIP collars</li>
+        </ul>
+        <button class="btn hot buy" data-plan="VIP — $4" data-key="vip" data-i="buy_vip">Get VIP</button>
+      </article>
+      <article class="price premium reveal">
+        <span class="ribbon" data-i="best">Best value</span>
+        <img src="img/crown-premium.png" alt="VIP Premium crown">
+        <h3>VIP Premium</h3>
+        <div class="amount">$14<small data-i="per_month">/ month</small></div>
+        <ul>
+          <li data-i="p1">Lasts one month (30 days)</li>
+          <li data-i="p2">Everything VIP includes</li>
+          <li data-i="p3">Exclusive blue and gold Premium crown</li>
+          <li data-i="p4"><b>Gift one VIP</b> to any guest without a role</li>
+          <li data-i="p5">Remove it and give it to someone else whenever you like</li>
+        </ul>
+        <button class="btn gold buy" data-plan="VIP Premium — $14" data-key="premium" data-i="buy_prem">Get Premium</button>
+      </article>
+    </div>
+
+    <div class="gift reveal">
+      <h3 data-i="gift_title">How gifting a VIP works</h3>
+      <ol>
+        <li><b>1</b><span data-i="g1">As Premium, open the GIFT VIP tab inside the world.</span></li>
+        <li><b>2</b><span data-i="g2">Pick one friend from the list. Only one at a time.</span></li>
+        <li><b>3</b><span data-i="g3">Your friend gets VIP with all its access.</span></li>
+        <li><b>4</b><span data-i="g4">It lasts until your Premium ends, unless you take it back or pass it on.</span></li>
+      </ol>
+    </div>
+    <p class="note" data-i="office_note">The boss's office is not included in any VIP plan.</p>
+
+    <div class="soon reveal">
+      <h3 data-i="soon_title">More VIP fun is coming</h3>
+      <p data-i="soon_text">New perks, games and surprises for VIP guests are on the way. Stay tuned.</p>
+    </div>
+  </section>
+
+  <section id="gallery" class="wrap">
+    <h2 data-i="gal_title">Gallery</h2>
+    <div class="grid">
+      <img src="img/stage2.jpg" alt="Stage" loading="lazy">
+      <img src="img/viproom2.jpg" alt="VIP room bar" loading="lazy">
+      <img src="img/viptower.jpg" alt="VIP tower over the city" loading="lazy">
+      <img src="img/office.jpg" alt="Boss office" loading="lazy">
+      <img src="img/hall.jpg" alt="Neon stairs" loading="lazy">
+      <img src="img/lobby.jpg" alt="Entrance and security check" loading="lazy">
+      <img src="img/backstage.jpg" alt="Backstage" loading="lazy">
+      <img src="img/pedestal.jpg" alt="VIP pedestal" loading="lazy">
+      <img src="img/collars.jpg" alt="VIP collars" loading="lazy">
+      <img src="img/private.jpg" alt="Private room" loading="lazy">
+      <img src="img/bar.jpg" alt="Bar" loading="lazy">
+      <img src="img/bottle.jpg" alt="Spin the bottle" loading="lazy">
+    </div>
+  </section>
+
+  <section id="team" class="wrap">
+    <h2 data-i="team_title">The people behind the club</h2>
+    <div class="team">
+      <article class="person owner reveal"><div class="avatar">♛</div><span data-i="owner">Owner</span><h3>AK47WHORYOU</h3></article>
+      <article class="person co reveal"><div class="avatar">♕</div><span data-i="coowner">Co-Owner</span><h3>gatita©</h3></article>
+    </div>
+  </section>
+
+  <section id="faq" class="wrap">
+    <h2 data-i="faq_title">Questions</h2>
+    <details><summary data-i="q1">How do I get my VIP?</summary><p data-i="a1">Register your exact VRChat name here and pay. When the owner confirms the payment, the world gives you the role by itself within a few minutes.</p></details>
+    <details><summary data-i="q2">Does my VIP renew by itself?</summary><p data-i="a2">No. VIP ends after one week and Premium after one month. Nothing is charged automatically by the world.</p></details>
+    <details><summary data-i="q3">Can I gift more than one VIP?</summary><p data-i="a3">No. Premium includes one gifted VIP at a time. You can move it to another person.</p></details>
+    <details><summary data-i="q4">Who can visit?</summary><p data-i="a4">Adults only (18+). Follow the club rules and the VRChat Community Guidelines.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="logo">Tease＆Please FBT</div>
+  <p data-i="foot">A fan-made VRChat community. Not affiliated with VRChat Inc. Adults only (18+).</p>
+  <p><a href="admin.html">Owner</a></p>
+</footer>
+
+<button id="music" aria-label="Music" aria-pressed="false" title="Music">♫</button>
+<button id="globe" aria-label="Language" aria-expanded="false">🌐</button>
+<div id="langs" hidden>
+  <button data-lang="en">English</button>
+  <button data-lang="es">Español</button>
+  <button data-lang="pt">Português</button>
+  <button data-lang="fr">Français</button>
+  <button data-lang="de">Deutsch</button>
+  <button data-lang="ja">日本語</button>
+</div>
+
+<dialog id="buy">
+  <h3 id="buy-plan"></h3>
+  <form id="mailform">
+    <label for="mail" data-i="acc_email">Sign in with your email</label>
+    <input id="mail" type="email" maxlength="120" autocomplete="email" required>
+    <button class="btn hot" data-i="acc_send">Send me a code</button>
+  </form>
+  <form id="codeform" hidden>
+    <label for="mailcode" data-i="acc_code">Type the code we emailed you</label>
+    <input id="mailcode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>
+    <button class="btn hot" data-i="acc_enter">Sign in</button>
+    <button id="mail-back" class="link" type="button" data-i="acc_other">Use another email</button>
+  </form>
+  <p id="who" class="hint" hidden><span id="who-mail"></span> · <button id="signout" class="link" type="button" data-i="acc_out">Sign out</button></p>
+  <form id="regform" hidden>
+    <label for="vrname" data-i="reg_name">Your exact VRChat name</label>
+    <input id="vrname" maxlength="64" minlength="2" required autocomplete="off">
+    <button class="btn hot" data-i="reg_send">Register</button>
+  </form>
+  <p id="reg-msg" role="status"></p>
+  <div id="pay"></div>
+  <form method="dialog"><button class="btn ghost" data-i="close">Close</button></form>
+</dialog>
+
+<dialog id="zoom"><img alt=""></dialog>
+
+<script src="config.js"></script>
+<script src="lang.js"></script>
+<script src="app.js"></script>
+<script src="music.js"></script>
+</body>
+</html>

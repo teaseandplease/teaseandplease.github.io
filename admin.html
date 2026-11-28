@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Owner panel — Tease＆Please FBT</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="admin">
+  <a class="logo" href="./">Tease＆Please FBT</a>
+  <h2>Owner panel</h2>
+  <p id="msg" role="status"></p>
+
+  <form id="login" class="box stack">
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button class="btn hot">Continue</button>
+    <button id="forgot-open" class="link" type="button">First time or forgot password</button>
+  </form>
+
+  <form id="step2" class="box stack" hidden>
+    <p class="hint">Two-step verification: type the code we sent to your email.</p>
+    <input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="Code" required>
+    <button class="btn hot">Enter</button>
+  </form>
+
+  <form id="forgot" class="box stack" hidden>
+    <p class="hint">We send a code to the owner email, then you choose a new password (10 characters or more).</p>
+    <input id="f-email" type="email" placeholder="Email" autocomplete="username" required>
+    <button id="f-send" class="btn ghost" type="button">Send me a code</button>
+    <input id="f-code" inputmode="numeric" maxlength="6" placeholder="Code" autocomplete="one-time-code">
+    <input id="f-pass" type="password" placeholder="New password" autocomplete="new-password" minlength="10">
+    <button class="btn hot">Save password</button>
+    <button id="forgot-close" class="link" type="button">Back</button>
+  </form>
+
+  <div id="panel" hidden>
+    <section class="box">
+      <h3>Waiting for approval</h3>
+      <p class="hint">Check that you received the payment, then press ✔.</p>
+      <ul id="pending"></ul>
+    </section>
+    <section class="box">
+      <h3>Active VIPs</h3>
+      <ul id="active"></ul>
+      <button id="publish" class="btn ghost" type="button">Publish list again</button>
+    </section>
+    <section class="box">
+      <h3>How you get paid</h3>
+      <p class="hint">Name (PayPal, Patreon, Cash App…) and a https link or your handle. Up to 8.</p>
+      <form id="payform"></form>
+    </section>
+    <section id="admin-only" class="box stack" hidden>
+      <h3>Site creator</h3>
+      <p class="hint">Owner email: <b id="owner-now"></b></p>
+      <input id="new-owner" type="email" placeholder="New owner email">
+      <button id="set-owner" class="btn ghost" type="button">Change owner email</button>
+      <button id="invite" class="btn ghost" type="button">Send invitation to the owner</button>
+    </section>
+    <button id="logout" class="btn ghost" type="button">Log out</button>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
