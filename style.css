@@ -127,3 +127,8 @@ dialog.chatbox{max-width:min(520px,94vw);width:100%}
 .bubble img.big{max-height:none;cursor:zoom-out}
 textarea{width:100%;background:#0f0716;color:var(--text);border:1px solid var(--purple);border-radius:10px;padding:10px 12px;font:inherit;resize:vertical}
 .chatfile{text-align:left;color:var(--blue);cursor:pointer}.chatfile input{margin-top:6px}
+
+/* Insignia del sistema de rol */
+#rj-badge{position:absolute;top:8px;left:10px;z-index:30;font-size:.72rem;color:var(--soft);background:rgba(23,10,34,.85);border:1px solid rgba(255,211,107,.5);border-radius:99px;padding:4px 12px;pointer-events:none}
+#rj-badge b{color:var(--gold)}
+@media (max-width:640px){#rj-badge{position:static;display:table;margin:6px auto 0}}
