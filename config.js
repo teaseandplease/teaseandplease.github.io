@@ -1,5 +1,7 @@
-// Dirección del servidor. En este PC es "/api"; al publicar, pega aquí la URL /exec de Google Apps Script.
-const API_URL = "/api";
+// Dirección del servidor: en este PC el de pruebas; publicada, el de Google Apps Script.
+const API_URL = ["localhost", "127.0.0.1"].includes(location.hostname)
+  ? "/api"
+  : "https://script.google.com/macros/s/AKfycbww5lhHLGMX3ZptAOmxJfCm6iL7FmSpOgfqtaC00-sfy4jHT2o9aQwX4emR9DPzKTH03g/exec";
 
 async function api(data) {
   const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
