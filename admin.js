@@ -7,6 +7,7 @@ const ERRORS = {
   weak: "The password needs at least 10 characters.", session: "Your session ended. Sign in again.",
   forbidden: "You do not have access.", not_found: "That request no longer exists.", invalid: "Check the data."
 };
+const chats = chatOwner($("#chats"), () => token);
 const say = t => { $("#msg").textContent = t || ""; };
 const show = id => ["login", "step2", "forgot", "panel"].forEach(x => { $("#" + x).hidden = x !== id; });
 
@@ -32,6 +33,7 @@ async function send(action, extra = {}) {
   }
   say(r.publishError || r.notice);
   show("panel");
+  if (action === "list" || action === "refresh") chats.load();
   render(r, action);
   return true;
 }
@@ -68,25 +70,14 @@ function render(r, action) {
 }
 
 function renderPay(pay) {
-  const form = $("#payform");
-  form.replaceChildren();
-  const rows = Math.max(4, Math.min(8, pay.length + 1));
-  for (let i = 0; i < rows; i++) {
-    const m = pay[i] || { label: "", value: "" };
-    const line = document.createElement("div");
-    line.className = "payrow";
-    line.append(
-      Object.assign(document.createElement("input"), { placeholder: ["PayPal", "Patreon", "Cash App", "Other"][i] || "Other", value: m.label, ariaLabel: "Method name" }),
-      Object.assign(document.createElement("input"), { placeholder: "https://… or your handle", value: m.value, ariaLabel: "Link or handle" }));
-    form.append(line);
-  }
-  form.append(Object.assign(document.createElement("button"), { className: "btn hot", textContent: "Save payment methods" }));
+  renderPayEditor($("#payform"), pay, async (list, done) => { if (await send("setpay", { pay: list })) say(done); });
 }
 
 function logout() {
   if (token) api({ action: "logout", token }).catch(() => {});
   token = "";
   sessionStorage.removeItem("ownerToken");
+  chats.clear();
   show("login");
 }
 
@@ -115,11 +106,6 @@ $("#forgot").addEventListener("submit", async e => {
   e.preventDefault();
   const r = await call({ action: "setPassword", email: $("#f-email").value, code: $("#f-code").value, password: $("#f-pass").value });
   if (r.ok) { $("#f-code").value = $("#f-pass").value = ""; show("login"); say("Password saved. Sign in now."); }
-});
-$("#payform").addEventListener("submit", async e => {
-  e.preventDefault();
-  const pay = [...document.querySelectorAll(".payrow")].map(r => ({ label: r.children[0].value, value: r.children[1].value }));
-  if (await send("setpay", { pay })) say("Payment methods saved.");
 });
 $("#publish").addEventListener("click", () => send("publish"));
 $("#set-owner").addEventListener("click", () => confirm("Change the owner email? The old one loses access.") && send("setOwner", { owner: $("#new-owner").value }));

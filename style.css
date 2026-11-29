@@ -100,3 +100,30 @@ input{width:100%;background:#0f0716;color:var(--text);border:1px solid var(--pur
 #music{position:fixed;left:20px;bottom:20px;z-index:20;width:56px;height:56px;border-radius:50%;border:2px solid var(--gold);background:#1b0b28;color:var(--gold);font-size:1.5rem;cursor:pointer;box-shadow:0 0 18px rgba(255,211,107,.5)}
 #music[aria-pressed="true"]{background:linear-gradient(135deg,var(--red),var(--purple));color:#fff;animation:beat 0.5s ease-in-out infinite alternate}
 @keyframes beat{to{box-shadow:0 0 30px var(--pink)}}
+
+/* Editor de métodos de pago del panel */
+.paylangs{display:flex;gap:8px;margin:8px 0}
+.paylangs button{background:none;border:1px solid var(--purple);color:var(--soft);border-radius:99px;padding:6px 14px;cursor:pointer}
+.paylangs button.on{background:var(--purple);color:#fff}
+.paycard{border:1px solid var(--purple);border-radius:14px;padding:14px;margin:14px 0;text-align:left}
+.paycard h4{margin:0 0 8px;font-size:1.15rem;color:var(--gold)}
+.paysteps summary{cursor:pointer;color:var(--blue)}
+.paysteps li{margin:6px 0}
+.payfield{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 4px}
+.payfield span{color:var(--soft)}
+.payfield input{flex:1;min-width:160px}
+input.bad{border-color:var(--red)}
+.paypreview{font-size:.9rem;color:var(--soft);overflow-wrap:anywhere;margin:4px 0 8px}
+.paynote{color:var(--pink);min-height:1.2em}
+
+/* Chat privado */
+#chat-open{position:fixed;right:20px;bottom:150px;z-index:20;width:60px;height:60px;border-radius:50%;border:2px solid var(--blue);background:#1b0b28;font-size:1.7rem;cursor:pointer;box-shadow:0 0 20px var(--blue)}
+dialog.chatbox{max-width:min(520px,94vw);width:100%}
+.chatlist{max-height:40vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:12px 0;text-align:left}
+.bubble{border:1px solid var(--purple);border-radius:14px;padding:8px 12px;max-width:88%;overflow-wrap:anywhere;white-space:pre-wrap}
+.bubble.user{align-self:flex-start}.bubble.owner{align-self:flex-end;border-color:var(--gold)}
+.bubble small{display:block;color:var(--soft)}
+.bubble img{display:block;max-width:100%;max-height:200px;border-radius:8px;margin-top:6px;cursor:zoom-in}
+.bubble img.big{max-height:none;cursor:zoom-out}
+textarea{width:100%;background:#0f0716;color:var(--text);border:1px solid var(--purple);border-radius:10px;padding:10px 12px;font:inherit;resize:vertical}
+.chatfile{text-align:left;color:var(--blue);cursor:pointer}.chatfile input{margin-top:6px}
