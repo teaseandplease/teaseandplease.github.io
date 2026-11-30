@@ -17,7 +17,7 @@
   <a class="logo" href="#top">Tease＆Please FBT</a>
   <nav>
     <a href="#club" data-i="nav_club">The Club</a>
-    <a href="#vip" data-i="nav_vip">VIP</a>
+    <a href="#vip" data-i="nav_vip">VIP</a><a href="#frames" id="nav-frames">VIP frames</a>
     <a href="#gallery" data-i="nav_gallery">Gallery</a>
     <a href="#team" data-i="nav_team">Team</a>
     <a href="#faq" data-i="nav_faq">FAQ</a>
@@ -105,6 +105,8 @@
     </div>
   </section>
 
+  <section id="frames" class="wrap"></section>
+
   <section id="gallery" class="wrap">
     <h2 data-i="gal_title">Gallery</h2>
     <div class="grid">
@@ -187,7 +189,8 @@
 <script src="lang.js"></script>
 <script src="app.js"></script>
 <script src="chat.js"></script>
-<script>chatBuyer();</script>
+<script src="frames.js"></script>
+<script>chatBuyer(); framesPublic(document.querySelector("#frames"));</script>
 <script src="music.js"></script>
 </body>
 </html>

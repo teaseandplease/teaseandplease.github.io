@@ -132,6 +132,7 @@ function chatBuyer() {
       }
       send.disabled = false;
     };
+    if (window.chatDraft) { message.value = window.chatDraft; window.chatDraft = ""; }
     paint(await call({ action: "chatMine", token: account.token }));
     clearInterval(timer);
     timer = setInterval(async () => { if (dialog.open && !document.hidden) paint(await call({ action: "chatMine", token: account.token })); }, 30000);

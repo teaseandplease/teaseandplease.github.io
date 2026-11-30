@@ -8,6 +8,7 @@ const ERRORS = {
   forbidden: "You do not have access.", not_found: "That request no longer exists.", invalid: "Check the data."
 };
 const chats = chatOwner($("#chats"), () => token);
+const frameBox = framesOwner($("#frames-admin"), () => token);
 const say = t => { $("#msg").textContent = t || ""; };
 const show = id => ["login", "step2", "forgot", "panel"].forEach(x => { $("#" + x).hidden = x !== id; });
 
@@ -33,7 +34,7 @@ async function send(action, extra = {}) {
   }
   say(r.publishError || r.notice);
   show("panel");
-  if (action === "list" || action === "refresh") chats.load();
+  if (action === "list" || action === "refresh") { chats.load(); frameBox.load(); }
   render(r, action);
   return true;
 }
@@ -78,6 +79,7 @@ function logout() {
   token = "";
   sessionStorage.removeItem("ownerToken");
   chats.clear();
+  frameBox.clear();
   show("login");
 }
 
