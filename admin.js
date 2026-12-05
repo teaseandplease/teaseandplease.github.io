@@ -54,9 +54,11 @@ function row(text, buttons) {
 
 const planName = p => (p === "premium" ? "VIP Premium $14" : "VIP $4");
 const day = s => new Date(s * 1000).toLocaleDateString();
+// Las solicitudes se cancelan solas a las 24 horas si no se aceptan
+const left = end => { const h = Math.max(0, Math.ceil((end - Date.now() / 1000) / 3600)); return h <= 1 ? "cancelled in less than 1 h" : `cancelled in ${h} h if not accepted`; };
 
 function render(r, action) {
-  $("#pending").replaceChildren(...r.pending.map(p => row(`${p.name} — ${planName(p.plan)} — ${p.email} — ${day(p.date)}`, [
+  $("#pending").replaceChildren(...r.pending.map(p => row(`${p.name} — ${planName(p.plan)} — ${p.email} — ${day(p.date)} — ⏳ ${left(p.ends || p.date + 86400)}`, [
     ["✔", "yes", "Approve", () => confirm(`Did you receive the payment from ${p.name}?`) && send("approve", { id: p.id })],
     ["✖", "no", "Reject", () => confirm(`Reject ${p.name}?`) && send("reject", { id: p.id })]
   ])));
