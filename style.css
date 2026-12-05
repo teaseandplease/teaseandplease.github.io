@@ -146,3 +146,7 @@ button.framecard{cursor:pointer}
 .frameprice{text-align:center;color:var(--gold);font-weight:700}
 .framefilter{justify-content:center}
 #frames h3{margin-top:18px}
+
+.botrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
+.botstate{font-weight:700;letter-spacing:.08em;padding:6px 14px;border-radius:999px;background:#3a2a45;color:#c9b8d8}
+.botstate.on{background:#17a05a;color:#fff}

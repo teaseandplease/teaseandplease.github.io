@@ -52,24 +52,35 @@ function row(text, buttons) {
   return li;
 }
 
+let botOn = false;
+$("#bot-toggle").addEventListener("click", () => {
+  const next = !botOn;
+  if (confirm(next ? "Turn ON the help bot? Requests not accepted within 24 hours will be cancelled automatically." : "Turn OFF the help bot? Requests will wait until you accept or reject them.")) send("setBot", { on: next });
+});
+
 const planName = p => (p === "premium" ? "VIP Premium $14" : "VIP $4");
 const day = s => new Date(s * 1000).toLocaleDateString();
 // Las solicitudes se cancelan solas a las 24 horas si no se aceptan
 const left = end => { const h = Math.max(0, Math.ceil((end - Date.now() / 1000) / 3600)); return h <= 1 ? "cancelled in less than 1 h" : `cancelled in ${h} h if not accepted`; };
 
 function render(r, action) {
-  $("#pending").replaceChildren(...r.pending.map(p => row(`${p.name} — ${planName(p.plan)} — ${p.email} — ${day(p.date)} — ⏳ ${left(p.ends || p.date + 86400)}`, [
+  $("#pending").replaceChildren(...r.pending.map(p => row(`${p.name} — ${planName(p.plan)} — ${p.email} — ${day(p.date)}${p.ends ? " — ⏳ " + left(p.ends) : ""}`, [
     ["✔", "yes", "Approve", () => confirm(`Did you receive the payment from ${p.name}?`) && send("approve", { id: p.id })],
     ["✖", "no", "Reject", () => confirm(`Reject ${p.name}?`) && send("reject", { id: p.id })]
   ])));
   if (!r.pending.length) $("#pending").append(row("Nobody is waiting.", []));
+  botOn = !!r.bot;
+  $("#bot-state").textContent = botOn ? "ON" : "OFF";
+  $("#bot-state").className = "botstate" + (botOn ? " on" : "");
+  $("#bot-toggle").textContent = botOn ? "Turn OFF" : "Turn ON";
+  $("#bot-toggle").className = botOn ? "no" : "yes";
   $("#active").replaceChildren(...r.active.map(a => row(`${a.name} — ${a.plan === "premium" ? "VIP Premium" : "VIP"} — until ${day(a.exp)}`, [
     ["Remove", "no", "Remove VIP", () => confirm(`Remove VIP from ${a.name}?`) && send("revoke", { name: a.name })]
   ])));
   if (!r.active.length) $("#active").append(row("No active VIPs.", []));
   $("#admin-only").hidden = r.role !== "admin";
   if (r.role === "admin") $("#owner-now").textContent = r.owner || "—";
-  if (action !== "refresh" && action !== "approve" && action !== "reject") renderPay(r.pay);
+  if (action !== "refresh" && action !== "approve" && action !== "reject" && action !== "setBot") renderPay(r.pay);
 }
 
 function renderPay(pay) {

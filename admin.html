@@ -43,8 +43,14 @@
   <div id="panel" hidden>
     <section class="box">
       <h3>Waiting for approval</h3>
-      <p class="hint">Check that you received the payment, then press ✔. You get an email for every new request and payment screenshot. Requests you do not accept within 24 hours are cancelled automatically (the buyer can send it again).</p>
+      <p class="hint">Check that you received the payment, then press ✔. You get an email for every new request and payment screenshot.</p>
       <ul id="pending"></ul>
+    </section>
+    <section class="box">
+      <h3>Help bot</h3>
+      <p class="hint">When it is ON, the bot cancels every request you have not accepted within 24 hours (the buyer gets an email and can send it again). When it is OFF, requests wait until you accept or reject them.</p>
+      <p class="hint">Cuando está ENCENDIDO, el bot cancela las solicitudes que no aceptes en 24 horas (al comprador le llega un correo y puede volver a mandarla). Apagado, las solicitudes esperan hasta que las aceptes o rechaces.</p>
+      <div class="botrow"><span id="bot-state" class="botstate">OFF</span><button id="bot-toggle" class="yes" type="button">Turn ON</button></div>
     </section>
     <section class="box">
       <h3>Active VIPs</h3>
