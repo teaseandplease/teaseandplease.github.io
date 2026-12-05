@@ -13,6 +13,7 @@ const PAY_TEXT = {
     "Ko-fi": ["Open ko-fi.com and create a free account, or sign in.", "Find your page address: ko-fi.com/YourName.", "Connect how you get paid inside Ko-fi, then type YourName below."],
     Patreon: ["Open patreon.com and create your creator page, or sign in.", "Find your page address: patreon.com/YourName.", "Set up payouts inside Patreon, then type YourName below."],
     "Cash App": ["Open the Cash App on your phone.", "Open your profile and find your $Cashtag.", "Type it below, with or without the $ sign."],
+    Revolut: ["Open the Revolut app and tap your profile picture.", "Find your Revtag (it starts with @) or your revolut.me link.", "Type your Revtag below, with or without the @, or paste the full link."],
     you: "YourName"
   },
   es: {
@@ -28,6 +29,7 @@ const PAY_TEXT = {
     "Ko-fi": ["Entra en ko-fi.com y crea una cuenta gratis, o inicia sesión.", "Mira la dirección de tu página: ko-fi.com/TuNombre.", "Conecta en Ko-fi cómo quieres cobrar y escribe TuNombre abajo."],
     Patreon: ["Entra en patreon.com y crea tu página de creador, o inicia sesión.", "Mira la dirección de tu página: patreon.com/TuNombre.", "Configura los cobros en Patreon y escribe TuNombre abajo."],
     "Cash App": ["Abre Cash App en tu móvil.", "Entra en tu perfil y busca tu $Cashtag.", "Escríbelo abajo, con o sin el signo $."],
+    Revolut: ["Abre la app de Revolut y toca tu foto de perfil.", "Busca tu Revtag (empieza por @) o tu enlace revolut.me.", "Escribe tu Revtag abajo, con o sin la @, o pega el enlace completo."],
     you: "TuNombre"
   }
 };
@@ -37,8 +39,17 @@ const PAY_METHODS = [
   { label: "PayPal", base: "https://paypal.me/", strip: /^(https?:\/\/)?(www\.)?(paypal\.me\/|paypal\.com\/paypalme\/)/i, user: /^[A-Za-z0-9.\-_]{1,50}$/ },
   { label: "Ko-fi", base: "https://ko-fi.com/", strip: /^(https?:\/\/)?(www\.)?ko-fi\.com\//i, user: /^[A-Za-z0-9_\-]{1,50}$/ },
   { label: "Patreon", base: "https://patreon.com/", strip: /^(https?:\/\/)?(www\.)?patreon\.com\/(c\/)?/i, user: /^[A-Za-z0-9_\-]{1,64}$/ },
-  { label: "Cash App", base: "https://cash.app/$", strip: /^((https?:\/\/)?(www\.)?cash\.app\/)?\$?/i, user: /^[A-Za-z0-9_\-]{1,30}$/ }
+  { label: "Cash App", base: "https://cash.app/$", strip: /^((https?:\/\/)?(www\.)?cash\.app\/)?\$?/i, user: /^[A-Za-z0-9_\-]{1,30}$/ },
+  { label: "Revolut", base: "https://revolut.me/", strip: /^(https?:\/\/)?(www\.)?revolut\.me\//i, user: /^[A-Za-z0-9_.\-]{2,32}$/ }
 ];
+
+// Un enlace escrito sin https:// (revolut.me/nombre, wise.com/pay/...) se guarda como enlace https
+function payLink(raw) {
+  const text = raw.trim();
+  if (/^http:\/\//i.test(text)) return "https://" + text.slice(7);
+  if (!/^https:\/\//i.test(text) && /^(www\.)?[a-z0-9\-]+(\.[a-z0-9\-]+)*\.[a-z]{2,}\/\S*$/i.test(text)) return "https://" + text;
+  return text;
+}
 
 // Devuelve "" (vacío), el valor limpio o null (mal escrito)
 function payValue(method, raw) {
@@ -103,7 +114,7 @@ function renderPayEditor(form, pay, onSave) {
       e.preventDefault();
       const values = PAY_METHODS.map((m, i) => ({ label: m.label, value: payValue(m, state.main[i]) }));
       if (values.some(v => v.value === null)) { note.textContent = t.fix; return; }
-      const list = values.concat(state.other.map(o => ({ label: o.label.trim(), value: o.value.trim() }))).filter(p => p.label && p.value);
+      const list = values.concat(state.other.map(o => ({ label: o.label.trim(), value: payLink(o.value) }))).filter(p => p.label && p.value);
       if (list.length > 8) { note.textContent = t.max; return; }
       await onSave(list, t.saved);
     };

@@ -12,6 +12,8 @@ async function api(data) {
 function payList(box, methods) {
   box.textContent = "";
   for (const m of methods) {
+    // un enlace guardado sin https:// (revolut.me/nombre) también sale como botón
+    if (/^(www\.)?[a-z0-9\-]+(\.[a-z0-9\-]+)*\.[a-z]{2,}\/\S*$/i.test(m.value)) m.value = "https://" + m.value;
     const isLink = /^https:\/\//i.test(m.value);
     const el = document.createElement(isLink ? "a" : "div");
     el.className = isLink ? "btn hot" : "paytext";
