@@ -1,16 +1,17 @@
 // Cuadros VIP: catálogo público numerado y editor del dueño. El número es el mismo que se ve dentro del mundo.
-const FRAME_TOTAL = 34;
-const FRAME_AREAS = [[1, 13, "lobby"], [14, 17, "hall"], [18, 23, "stage"], [24, 29, "big"], [30, 31, "back"], [32, 33, "private"], [34, 34, "office"]];
+const FRAME_TOTAL = 50;
+// 35-50: las 16 puertas de las taquillas del backstage (de izquierda a derecha mirándolas de frente)
+const FRAME_AREAS = [[1, 13, "lobby"], [14, 17, "hall"], [18, 23, "stage"], [24, 29, "big"], [30, 31, "back"], [32, 33, "private"], [34, 34, "office"], [35, 50, "lockers"]];
 const FRAME_T = (() => {
-  const keys = "nav,title,lead,price,ask_price,free,taken,want,draft,all,only_free,lobby,hall,stage,big,back,private,office".split(",");
+  const keys = "nav,title,lead,price,ask_price,free,taken,want,draft,all,only_free,lobby,hall,stage,big,back,private,office,lockers".split(",");
   const make = s => Object.fromEntries(s.split("|").map((v, i) => [keys[i], v]));
   return {
-    en: make("VIP frames|VIP picture frames|Your picture on the walls of the club. Every frame in the world has a small neon number: pick yours here.|Price|ask the owner|Available|Taken|I want this one|Hi! I want VIP frame number|All|Only available|Lobby|Entrance hall|Stage|Big stage screens|Backstage|Private room 2|Boss office"),
-    es: make("Cuadros VIP|Cuadros VIP|Tu imagen en las paredes del club. Cada cuadro del mundo tiene un numerito en neón: elige el tuyo aquí.|Precio|pregunta al dueño|Disponible|Ocupado|Quiero este|¡Hola! Quiero el cuadro VIP número|Todos|Solo disponibles|Lobby|Pasillo de entrada|Escenario|Cuadros grandes del escenario|Backstage|Sala privada 2|Oficina del jefe"),
-    pt: make("Quadros VIP|Quadros VIP|A sua imagem nas paredes do clube. Cada quadro do mundo tem um número em néon: escolha o seu aqui.|Preço|pergunte ao dono|Disponível|Ocupado|Quero este|Olá! Quero o quadro VIP número|Todos|Só disponíveis|Lobby|Corredor de entrada|Palco|Quadros grandes do palco|Bastidores|Sala privada 2|Escritório do chefe"),
-    fr: make("Cadres VIP|Cadres VIP|Votre image sur les murs du club. Chaque cadre du monde porte un petit numéro néon : choisissez le vôtre ici.|Prix|demandez au propriétaire|Disponible|Occupé|Je veux celui-ci|Bonjour ! Je veux le cadre VIP numéro|Tous|Disponibles seulement|Lobby|Couloir d'entrée|Scène|Grands cadres de la scène|Coulisses|Salle privée 2|Bureau du patron"),
-    de: make("VIP-Rahmen|VIP-Bilderrahmen|Dein Bild an den Wänden des Clubs. Jeder Rahmen in der Welt hat eine kleine Neonnummer: Such dir hier deinen aus.|Preis|frag den Besitzer|Frei|Belegt|Diesen will ich|Hallo! Ich möchte den VIP-Rahmen Nummer|Alle|Nur freie|Lobby|Eingangsflur|Bühne|Große Bühnenrahmen|Backstage|Privatraum 2|Chefbüro"),
-    ja: make("VIPフレーム|VIPフォトフレーム|クラブの壁にあなたの画像を。ワールド内の各フレームには小さなネオン番号があります。ここで選んでください。|料金|オーナーに確認|空き|使用中|これを希望|こんにちは！VIPフレームの番号は|すべて|空きのみ|ロビー|入口の廊下|ステージ|ステージの大型フレーム|バックステージ|個室2|ボスの部屋")
+    en: make("VIP frames|VIP picture frames|Your picture on the walls of the club. Every frame in the world has a small neon number: pick yours here.|Price|ask the owner|Available|Taken|I want this one|Hi! I want VIP frame number|All|Only available|Lobby|Entrance hall|Stage|Big stage screens|Backstage|Private room 2|Boss office|Backstage lockers"),
+    es: make("Cuadros VIP|Cuadros VIP|Tu imagen en las paredes del club. Cada cuadro del mundo tiene un numerito en neón: elige el tuyo aquí.|Precio|pregunta al dueño|Disponible|Ocupado|Quiero este|¡Hola! Quiero el cuadro VIP número|Todos|Solo disponibles|Lobby|Pasillo de entrada|Escenario|Cuadros grandes del escenario|Backstage|Sala privada 2|Oficina del jefe|Taquillas del backstage"),
+    pt: make("Quadros VIP|Quadros VIP|A sua imagem nas paredes do clube. Cada quadro do mundo tem um número em néon: escolha o seu aqui.|Preço|pergunte ao dono|Disponível|Ocupado|Quero este|Olá! Quero o quadro VIP número|Todos|Só disponíveis|Lobby|Corredor de entrada|Palco|Quadros grandes do palco|Bastidores|Sala privada 2|Escritório do chefe|Armários dos bastidores"),
+    fr: make("Cadres VIP|Cadres VIP|Votre image sur les murs du club. Chaque cadre du monde porte un petit numéro néon : choisissez le vôtre ici.|Prix|demandez au propriétaire|Disponible|Occupé|Je veux celui-ci|Bonjour ! Je veux le cadre VIP numéro|Tous|Disponibles seulement|Lobby|Couloir d'entrée|Scène|Grands cadres de la scène|Coulisses|Salle privée 2|Bureau du patron|Casiers des coulisses"),
+    de: make("VIP-Rahmen|VIP-Bilderrahmen|Dein Bild an den Wänden des Clubs. Jeder Rahmen in der Welt hat eine kleine Neonnummer: Such dir hier deinen aus.|Preis|frag den Besitzer|Frei|Belegt|Diesen will ich|Hallo! Ich möchte den VIP-Rahmen Nummer|Alle|Nur freie|Lobby|Eingangsflur|Bühne|Große Bühnenrahmen|Backstage|Privatraum 2|Chefbüro|Backstage-Spinde"),
+    ja: make("VIPフレーム|VIPフォトフレーム|クラブの壁にあなたの画像を。ワールド内の各フレームには小さなネオン番号があります。ここで選んでください。|料金|オーナーに確認|空き|使用中|これを希望|こんにちは！VIPフレームの番号は|すべて|空きのみ|ロビー|入口の廊下|ステージ|ステージの大型フレーム|バックステージ|個室2|ボスの部屋|バックステージのロッカー")
   };
 })();
 const frameEl = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
